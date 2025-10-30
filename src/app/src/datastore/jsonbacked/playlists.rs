@@ -24,7 +24,11 @@ impl PlaylistData {
             vec!["data", "playlists", "playlists.json"],
         );
 
-        let maybe_raw = common::maybe_get_existing_raw_data(&json_db_path);
+        let maybe_raw = match common::maybe_get_existing_raw_data(&json_db_path) {
+            Ok(v) => Some(v),
+            Err(common::DataError::NoFile) => None,
+            Err(e) => panic!("unexpected error trying to load playlist data: {:?}", e),
+        };
         let inner = maybe_raw.map(InnerPlaylistData::from_raw);
 
         PlaylistData {
