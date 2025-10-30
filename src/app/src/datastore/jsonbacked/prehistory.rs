@@ -70,6 +70,10 @@ pub fn compute_historical_map(
         if allowed_files.is_allowed(&historical_file) {
             match historical_file.extension().map(|x| x.to_str()) {
                 Some(Some("json")) => {
+                    // We're ok to just unwrap on this Result, even though sometimes
+                    // `common::DataError::NotFound` can be recovered by some callers,
+                    // as we should always find this as we are in the middle of an
+                    // enumeration.
                     let container: PreHistoryContainer =
                         common::maybe_get_existing_raw_data(&historical_file).unwrap();
 

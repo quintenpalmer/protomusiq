@@ -163,6 +163,10 @@ pub fn list_all_tracker_records(
             println!("tracker_file: {:?}", tracker_file);
             if should_read {
                 println!("reading json file ({:?}) in data/tracker/", tracker_file);
+                // We're ok to just unwrap on this Result, even though sometimes
+                // `common::DataError::NotFound` can be recovered by some callers,
+                // as we should always find this as we are in the middle of an
+                // enumeration.
                 let current_tracks: RawTrackedPayload =
                     common::maybe_get_existing_raw_data(&tracker_file).unwrap();
                 for (current_track, current_track_count) in current_tracks.tracks.into_iter() {
