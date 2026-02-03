@@ -5,6 +5,7 @@ pub struct Entry {
     pub watched: String,
 }
 
+#[allow(unused)]
 #[derive(Debug, Eq, PartialEq, Ord, PartialOrd)]
 pub struct EntryKey {
     pub artist: String,

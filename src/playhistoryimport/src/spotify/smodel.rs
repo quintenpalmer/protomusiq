@@ -23,6 +23,7 @@ pub struct CleanedLineItem {
     pub master_metadata_album_album_name: String,
 }
 
+#[allow(unused)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StructuredLineItemSet {
     pub master_metadata_track_name: String,

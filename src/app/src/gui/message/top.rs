@@ -87,6 +87,7 @@ pub enum ExternalSpawn {
     LaunchEmulator(musiqcore::model::gl::consoles::GameConsole, path::PathBuf),
 }
 
+#[allow(unused)]
 pub struct MessageFuture {
     pub inner: Message,
 }
