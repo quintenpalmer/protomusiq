@@ -8,7 +8,7 @@ use crate::state;
 
 use super::super::super::elements::*;
 
-pub fn movie_attributes(state: &state::MovieAttributeState) -> Container<Message> {
+pub fn movie_attributes(state: &state::MovieAttributeState) -> Container<'_, Message> {
     match state {
         state::MovieAttributeState {
             attribute_results: maybe_attribute_results,

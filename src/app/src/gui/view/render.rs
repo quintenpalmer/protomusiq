@@ -22,7 +22,7 @@ pub fn view_loading<'a>() -> Element<'a, Message> {
         .into()
 }
 
-pub fn view_app(app: &state::AppState) -> Element<Message> {
+pub fn view_app(app: &state::AppState) -> Element<'_, Message> {
     println!(
         "GUI:\tviewing: {}",
         app.page_state.current_page.super_simple_debug_string()

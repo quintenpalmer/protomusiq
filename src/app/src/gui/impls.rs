@@ -25,7 +25,7 @@ impl Application for state::App {
         update::update(self, message)
     }
 
-    fn view(&self) -> Element<Self::Message> {
+    fn view(&self) -> Element<'_, Self::Message> {
         match self {
             state::App::Loading => view::view_loading(),
             state::App::Loaded(ref loaded) => view::view_app(loaded),
