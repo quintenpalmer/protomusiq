@@ -27,7 +27,15 @@ impl FlacMetadataParser {
             .modified()
             .map_err(|e| format!("{:?}", e))?;
 
-        let reader = claxon::FlacReader::open(path.as_ref()).map_err(|_e| {
+        let read_opts = claxon::FlacReaderOptions {
+            // We don't actually read the music data in this metadata pass
+            // `rodio` gets the file path and reads it later in the process
+            metadata_only: true,
+            // This is the default options and lets us get the `.tags()` information we use
+            read_vorbis_comment: true,
+        };
+
+        let reader = claxon::FlacReader::open_ext(path.as_ref(), read_opts).map_err(|_e| {
             format!(
                 "could not load flac file: {:?}",
                 path.as_ref().to_str().unwrap()
