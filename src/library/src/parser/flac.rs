@@ -93,10 +93,22 @@ impl MetadataParser for FlacMetadataParser {
     }
 
     fn track(&self) -> Option<u64> {
+        /*
+        println!("QP all tags:");
+        for (key, value) in self.tag_map.iter() {
+            println!("\tQP:{}:\t'{}'", key, value);
+        }
+        */
         self.tag_map
             .get("tracknumber")
             .map(|x| x.trim())
             .map(|x| get_pair(x))
+            /*
+            .map(|m| {
+                println!("QP found track number: {:?}", m);
+                m
+            })
+            */
             .and_then(get_first)
     }
 
