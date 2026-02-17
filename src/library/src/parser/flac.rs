@@ -76,12 +76,13 @@ impl MetadataParser for FlacMetadataParser {
     fn disc(&self) -> Option<u64> {
         self.tag_map
             .get("discnumber")
+            .map(|x| x.trim())
             .map(|x| get_pair(x))
             .and_then(get_first)
     }
 
     fn disc_total(&self) -> Option<u64> {
-        match self.tag_map.get("disctotal") {
+        match self.tag_map.get("disctotal").map(|x| x.trim()) {
             Some(x) => Some(x.parse::<u64>()).map(|x| x.unwrap()),
             None => self
                 .tag_map
@@ -94,6 +95,7 @@ impl MetadataParser for FlacMetadataParser {
     fn track(&self) -> Option<u64> {
         self.tag_map
             .get("tracknumber")
+            .map(|x| x.trim())
             .map(|x| get_pair(x))
             .and_then(get_first)
     }
