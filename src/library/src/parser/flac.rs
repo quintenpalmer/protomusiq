@@ -15,13 +15,6 @@ pub struct FlacMetadataParser {
 
 impl FlacMetadataParser {
     pub fn new<P: AsRef<Path>>(path: P) -> Result<Self, String> {
-        /*
-        eprintln!("and another:");
-        for (key, value) in tag_map.iter() {
-            eprintln!("\t{}:\t{}", key, value);
-        }
-        */
-
         let last_mod = fs::metadata(path.as_ref())
             .map_err(|e| format!("{:?}", e))?
             .modified()
@@ -48,6 +41,13 @@ impl FlacMetadataParser {
             .tags()
             .map(|(k, v)| (k.to_string().to_lowercase(), v.to_string()))
             .collect::<BTreeMap<String, String>>();
+
+        /*
+        eprintln!("and another:");
+        for (key, value) in tag_map.iter() {
+            eprintln!("\t{}:\t{}", key, value);
+        }
+        */
 
         Ok(FlacMetadataParser {
             tag_map,
