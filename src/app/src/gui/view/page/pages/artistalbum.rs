@@ -321,7 +321,13 @@ pub fn artist_album_view_state<'a>(
                                             .push(
                                                 maybe_track_artist
                                                     .map(|track_artist| {
-                                                             let ret: Element<Message> = dark_text_like_button(paragraph(format!(
+                                                        let track_artists = vec![track_artist];
+
+                                                        let mut ret_row = Row::new()
+                                                            .spacing(0)
+                                                            .padding(0);
+                                                        for track_artist in track_artists.iter() {
+                                                            let ret: Element<Message> = dark_text_like_button(paragraph(format!(
                                                                 " ({})",
                                                                 track_artist
                                                             )))
@@ -333,9 +339,11 @@ pub fn artist_album_view_state<'a>(
                                                                     musiqlibrary::ID::new(&track_artist),
                                                                     ),
                                                             ).into();
-                                                            ret
+                                                            ret_row = ret_row.push(ret);
                                                         }
-                                                    )
+                                                        let type_hinted: Element<Message> = ret_row.into();
+                                                        type_hinted
+                                                    })
                                                     .unwrap_or(paragraph("".to_string()).into())
                                             )
                                             .push(
