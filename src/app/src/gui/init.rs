@@ -6,7 +6,7 @@ use musiqcore::datastore;
 
 use crate::backend;
 use crate::datastore::{
-    jsonbacked::{self, playlists as userplaylists},
+    jsonbacked::{self, metametadata, playlists as userplaylists},
     sqlitebacked,
 };
 
@@ -147,6 +147,10 @@ pub fn initialize_everything() -> state::App {
 
     let musicbrainz_library = model::musicbrainzlib::Library::new(&loaded_library);
 
+    let metametadata =
+        metametadata::MetadataLibrary::new(&config_state.app_data_path.to_path_buf());
+    logger.print_elapsed("meta metadata");
+
     let augmented_library =
         model::augmented_from_raw(loaded_library, read_only_tracker, historical_reporter);
     logger.print_elapsed("augmenting raw library");
@@ -209,6 +213,7 @@ pub fn initialize_everything() -> state::App {
         library: model::LibraryState::new(
             augmented_library,
             extra_library,
+            metametadata,
             musicbrainz_library,
             playlists,
             artist_sorts,

@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::datastore::jsonbacked::playlists;
+use crate::datastore::jsonbacked::{metametadata, playlists};
 
 use super::{augmented, common, sorts};
 
@@ -10,6 +10,8 @@ pub struct LibraryState {
     pub raw_library: augmented::AugmentedLibrary,
 
     pub extra_library: ExtraLibraryKeys,
+
+    pub metametadata: metametadata::MetadataLibrary,
 
     pub user_playlists: playlists::PlaylistData,
 
@@ -28,6 +30,7 @@ impl LibraryState {
     pub fn new(
         mut augmented_library: augmented::AugmentedLibrary,
         extra_library: ExtraLibraryKeys,
+        metametadata: metametadata::MetadataLibrary,
         musicbrainz_library: musicbrainzlib::Library,
         playlists: playlists::PlaylistData,
         artist_sorts: sorts::ArtistSorts,
@@ -57,6 +60,7 @@ impl LibraryState {
         LibraryState {
             raw_library: augmented_library,
             extra_library,
+            metametadata,
 
             musicbrainz_library,
 
