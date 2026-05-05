@@ -48,7 +48,7 @@ impl AppCmd for TreeViewer {
             let album_count = artist.albums.keys().len() - 1;
             for (current_album_index, album) in artist.albums.values().enumerate() {
                 println!(
-                    "{}{} Album: '{}' ({})",
+                    "{}{} Album: '{}' [ {} ] ({})",
                     if current_artist_index == artist_count {
                         "    "
                     } else {
@@ -60,6 +60,7 @@ impl AppCmd for TreeViewer {
                         " ├──"
                     },
                     album.album_info.album_name,
+                    album.album_info.start_date,
                     album.album_info.album_id.hashed()
                 );
                 let disc_count = album.discs.keys().len() - 1;
