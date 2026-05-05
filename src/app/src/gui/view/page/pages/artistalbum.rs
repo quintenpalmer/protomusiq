@@ -321,7 +321,14 @@ pub fn artist_album_view_state<'a>(
                                             .push(
                                                 maybe_track_artist
                                                     .map(|track_artist| {
-                                                        let track_artists = vec![track_artist];
+                                                        let track_artists = match library.metametadata.try_expand_artist(&musiqlibrary::ID::new(&track_artist)) {
+                                                            Some(vs) => {
+                                                                vs
+                                                            },
+                                                            None => {
+                                                                &vec![track_artist]
+                                                            },
+                                                        };
 
                                                         let mut ret_row = Row::new()
                                                             .spacing(0)

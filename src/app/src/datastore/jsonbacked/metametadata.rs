@@ -27,6 +27,10 @@ impl MetadataLibrary {
 
         MetadataLibrary { composite_artists }
     }
+
+    pub fn try_expand_artist(&self, id: &musiqlibrary::ID) -> Option<&Vec<String>> {
+        self.composite_artists.get(id)
+    }
 }
 
 #[derive(Deserialize, Serialize, Default)]
